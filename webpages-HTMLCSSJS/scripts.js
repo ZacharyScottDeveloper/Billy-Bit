@@ -5,11 +5,10 @@ const projects = [
         featured: true,
         date: "2025",
         title: "Glasshouse Mountains",
-        description: "A 3D render of the Glasshouse Mountains, with info panels that show facts and useful information. I did not make the interactive 3D landscape, credit to <a href='https://github.com/pipxrm'>pipxrm</a> for that.",
+        description: "A 3D render of the Glasshouse Mountains, with info panels that show facts and useful information.",
         status: "ACTIVE",
         slug: "glasshouse-mountains"
     },
-
     {
         date: "2026",
         title: "Custom Wallpaper",
@@ -31,7 +30,6 @@ function render() {
 
         const statusClass = project.status.toLowerCase();
 
-   
         item.innerHTML = `
             <div class="project-date">${project.date}</div>
             <div class="project-title">${project.title}</div>
@@ -40,20 +38,20 @@ function render() {
         `;
 
         if (project.slug == "glasshouse-mountains") {
-    item.addEventListener('click', () => {
-        window.location.href = `https://billy-bit.com/${project.slug}`;
-    });
-} else {
-    item.addEventListener('click', () => {
-        window.location.href = `https://billy-bit.com/webpages-HTMLCSSJS/${project.slug}`;
-    });
-}
+            item.addEventListener('click', () => {
+                window.location.href = `https://billy-bit.zescott.com/${project.slug}`;
+            });
+        } else {
+            item.addEventListener('click', () => {
+                window.location.href = `https://billy-bit.zescott.com/webpages-HTMLCSSJS/${project.slug}`;
+            });
+        }
 
-if (project.featured) {
-    item.classList.add('featured-project');
-}
+        if (project.featured) {
+            item.classList.add('featured-project');
+        }
 
-timeline.appendChild(item);
+        timeline.appendChild(item);
     });
 }
 
@@ -68,11 +66,10 @@ function updateFocus() {
         const distance = Math.abs(itemCenter - center);
         const maxDistance = window.innerHeight * 0.55;
 
-        // focus goes from 0 (far) to 1 (centered)
         const focus = Math.max(0, 1 - distance / maxDistance);
 
-        const scale   = 0.93 + focus * 0.09;   // 0.93 → 1.02
-        const opacity = 0.35 + focus * 0.65;   // 0.35 → 1.0
+        const scale   = 0.93 + focus * 0.09;
+        const opacity = 0.35 + focus * 0.65;
 
         item.style.transform = `scale(${scale})`;
         item.style.opacity   = opacity;
