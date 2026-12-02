@@ -8,7 +8,6 @@ const projects = [
         status: "ACTIVE",
         slug: "turtle-drawing"
     },
-    
     {
         date: "2026",
         title: "Pet Booking Service",
@@ -16,7 +15,6 @@ const projects = [
         status: "ACTIVE",
         slug: "pet-booking-service"
     },
-
     {
         date: "2026",
         title: "Budget App",
@@ -24,7 +22,6 @@ const projects = [
         status: "ACTIVE",
         slug: "budget-app"
     },
-
     {
         date: "2026",
         title: "Password Strength Tester",
@@ -32,7 +29,6 @@ const projects = [
         status: "ACTIVE",
         slug: "password-strength-tester"
     },
-    
     {
         featured: true,
         date: "2026",
@@ -41,7 +37,6 @@ const projects = [
         status: "ACTIVE",
         slug: "billy-bot"
     },
-
     {
         featured: true,
         date: "2026",
@@ -50,7 +45,6 @@ const projects = [
         status: "ACTIVE",
         slug: "virtual-roomba"
     },
-    
     {
         date: "2026",
         title: "Python Integrated Display",
@@ -58,7 +52,6 @@ const projects = [
         status: "WIP",
         slug: "integrated-display"
     },
-
     {
         featured: true,
         date: "2026",
@@ -81,7 +74,6 @@ function render() {
 
         const statusClass = project.status.toLowerCase();
 
-   
         item.innerHTML = `
             <div class="project-date">${project.date}</div>
             <div class="project-title">${project.title}</div>
@@ -91,7 +83,7 @@ function render() {
         
         if (project.slug) {
             item.addEventListener('click', () => {
-                window.location.href = `https://billy-bit.com/python/${project.slug}`;
+                window.location.href = `https://billy-bit.zescott.com/python/${project.slug}`;
             });
         }
 
@@ -114,11 +106,10 @@ function updateFocus() {
         const distance = Math.abs(itemCenter - center);
         const maxDistance = window.innerHeight * 0.55;
 
-        // focus goes from 0 (far) to 1 (centered)
         const focus = Math.max(0, 1 - distance / maxDistance);
 
-        const scale   = 0.93 + focus * 0.09;   // 0.93 → 1.02
-        const opacity = 0.35 + focus * 0.65;   // 0.35 → 1.0
+        const scale   = 0.93 + focus * 0.09;
+        const opacity = 0.35 + focus * 0.65;
 
         item.style.transform = `scale(${scale})`;
         item.style.opacity   = opacity;
